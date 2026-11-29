@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://glarcasadosbebedouros.com.br/sitemap.xml

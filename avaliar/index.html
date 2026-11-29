@@ -12,6 +12,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../estilo.css">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4F1E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16231A" media="(prefers-color-scheme: dark)">
+<script src="../tema.js"></script>
 <style>
   body{background:var(--creme)}
   .avaliar{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:32px 16px 40px;text-align:center}
@@ -30,9 +34,24 @@
   .ic{width:26px;height:26px;flex:none}
   .nota{margin-top:28px;max-width:40ch;font-size:14px;color:#4a5e4d}
   .voltar{margin-top:18px;font-size:15px}
+  /* Botão sol/lua no canto (esta página não tem o topo com menu) */
+  .tema-canto{position:absolute;top:16px;right:16px}
+  /* Tema escuro desta página */
+  [data-tema="escuro"] body{background:var(--e-creme)}
+  [data-tema="escuro"] .opcao{background:var(--e-sup2);border-color:var(--e-borda);color:var(--e-texto)}
+  [data-tema="escuro"] .opcao:hover{border-color:var(--e-titulo)}
+  [data-tema="escuro"] .opcao strong{color:var(--e-titulo)}
+  [data-tema="escuro"] .opcao.principal{background:var(--e-botao);border-color:var(--e-botao);color:#fff}
+  [data-tema="escuro"] .opcao.principal strong{color:#fff}
+  [data-tema="escuro"] .opcao.principal:hover{background:var(--e-botao2);border-color:var(--e-botao2)}
+  [data-tema="escuro"] .nota{color:var(--e-suave)}
 </style>
 </head>
 <body>
+<button type="button" class="tema-botao tema-canto" aria-label="Mudar para o tema escuro" title="Mudar para o tema escuro">
+  <svg class="icone-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+  <svg class="icone-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+</button>
 <main class="avaliar">
   <a href="../"><img class="logo" src="../img/logo-horizontal.svg" alt="Casa dos Bebedouros"></a>
 
@@ -54,5 +73,6 @@
   <p class="nota">O aviso é enviado pelo WhatsApp da loja, (11) 97557-1555. Para parar de receber, é só tocar em "Não quero mais avisos".</p>
   <p class="voltar"><a href="../">Conheça a Casa dos Bebedouros</a></p>
 </main>
+<script src="../aviso.js"></script>
 </body>
 </html>
