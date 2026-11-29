@@ -477,6 +477,9 @@ html[data-tema="escuro"]{color-scheme:dark;
 .aviso-passo select:focus-visible,.aviso-passo input:focus-visible{outline:3px solid var(--agua);outline-offset:2px;border-color:var(--folha)}
 .aviso-passo-ir{margin-top:22px;width:100%;cursor:pointer;font-size:17px}
 .aviso-passo-nota{margin-top:12px;font-size:14px;color:#4a5e4d;text-align:center}
+.aviso-passo-fora{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--creme);font-size:16px}
+.aviso-passo-fora a{font-weight:800;text-decoration:underline}
+.aviso-passo [hidden]{display:none}
 .aviso-passo-fechar{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--tinta);font-size:30px;line-height:1;cursor:pointer}
 .aviso-passo-fechar:hover{background:var(--creme)}
 .aviso-passo-fechar:focus-visible{outline:3px solid var(--agua);outline-offset:2px}
@@ -486,6 +489,7 @@ html[data-tema="escuro"]{color-scheme:dark;
 [data-tema="escuro"] .aviso-passo::backdrop{background:rgba(0,0,0,.65)}
 [data-tema="escuro"] .aviso-passo label span,[data-tema="escuro"] .aviso-passo-nota{color:var(--e-suave)}
 [data-tema="escuro"] .aviso-passo select,[data-tema="escuro"] .aviso-passo input{background:var(--e-fundo);border-color:var(--e-borda);color:var(--e-texto)}
+[data-tema="escuro"] .aviso-passo-fora{background:var(--e-sup2)}
 [data-tema="escuro"] .aviso-passo-fechar{color:var(--e-texto)}
 [data-tema="escuro"] .aviso-passo-fechar:hover{background:var(--e-sup2)}
 
