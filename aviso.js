@@ -2,8 +2,8 @@
 // Quem toca em um link do aviso escolhe a marca e o mês da última troca; o WhatsApp abre com a mensagem pronta.
 // O site não guarda nada: os dados vão só dentro da mensagem que o próprio cliente envia.
 // Sem JavaScript, ou em navegador sem <dialog>, o link continua indo direto para o WhatsApp.
-// Cidade (29/11/2026): o aviso é só para quem retira no balcão. Quem escolhe "Outra cidade" não vai ao WhatsApp:
-// vê uma frase com o link da dica do prazo de troca.
+// Cidade (29/11/2026): a loja quer saber de onde vêm os pedidos. Ninguém é barrado: quem escolhe "Outra cidade"
+// escreve o nome dela e a mensagem sai com a cidade.
 // A mensagem sempre começa com "Quero receber o aviso de troca do refil" (o robô da loja reconhece essa frase).
 (function () {
   var links = document.querySelectorAll('a[href*="aviso%20de%20troca"]');
@@ -37,7 +37,10 @@
       '<select id="aviso-mes"></select>' +
       '<label for="aviso-cidade">Em qual cidade você mora?</label>' +
       '<select id="aviso-cidade"></select>' +
-      '<p class="aviso-passo-fora" role="status" hidden>O aviso é para quem retira o refil no balcão da loja, em Salto. Para saber a hora de trocar, veja a dica <a href="/dicas/quando-trocar-o-refil/">Por que o refil dura 6 meses</a>.</p>' +
+      '<div class="aviso-passo-outra" hidden>' +
+        '<label for="aviso-cidade-outra">Qual cidade?</label>' +
+        '<input id="aviso-cidade-outra" type="text" maxlength="40" autocomplete="address-level2" placeholder="Exemplo: Campinas">' +
+      '</div>' +
       '<button type="submit" class="btn aviso-passo-ir">Abrir o WhatsApp</button>' +
       '<p class="aviso-passo-nota">O site não guarda nenhum dado. Tudo vai na sua mensagem.</p>' +
     '</form>';
@@ -47,16 +50,14 @@
   var modelo = caixa.querySelector('#aviso-modelo');
   var mes = caixa.querySelector('#aviso-mes');
   var cidade = caixa.querySelector('#aviso-cidade');
-  var fora = caixa.querySelector('.aviso-passo-fora');
-  var ir = caixa.querySelector('.aviso-passo-ir');
+  var outra = caixa.querySelector('.aviso-passo-outra');
+  var cidadeOutra = caixa.querySelector('#aviso-cidade-outra');
 
   cidade.appendChild(opcao('', 'Escolha a cidade'));
   CIDADES.forEach(function (c) { cidade.appendChild(opcao(c, c)); });
   cidade.appendChild(opcao('outra', 'Outra cidade'));
   function conferirCidade() {
-    var deFora = cidade.value === 'outra';
-    fora.hidden = !deFora;
-    ir.hidden = deFora;
+    outra.hidden = cidade.value !== 'outra';
   }
   cidade.addEventListener('change', conferirCidade);
 
@@ -86,7 +87,9 @@
     if (mes.value === 'mais-de-um-ano') partes.push('Última troca: faz mais de um ano.');
     else if (mes.value === 'nao-lembro') partes.push('Não lembro quando troquei o refil.');
     else if (mes.value) partes.push('Última troca: ' + mes.value + '.');
-    if (cidade.value && cidade.value !== 'outra') partes.push('Cidade: ' + cidade.value + '.');
+    var cid = cidade.value === 'outra' ? cidadeOutra.value.replace(/\s+/g, ' ').trim() : cidade.value;
+    if (cid) partes.push('Cidade: ' + cid + '.');
+    else if (cidade.value === 'outra') partes.push('Moro em outra cidade.');
     return partes.join(' ');
   }
   caixa.mensagem = mensagem; // usado nos testes
@@ -104,7 +107,6 @@
   caixa.addEventListener('click', function (e) { if (e.target === caixa) caixa.close(); });
   caixa.querySelector('form').addEventListener('submit', function (e) {
     e.preventDefault();
-    if (cidade.value === 'outra') return;
     var url = 'https://wa.me/' + NUMERO + '?text=' + encodeURIComponent(mensagem());
     caixa.close();
     var aba = window.open(url, '_blank', 'noopener');
