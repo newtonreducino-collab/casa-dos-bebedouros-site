@@ -3,7 +3,8 @@
 // O site não guarda nada: os dados vão só dentro da mensagem que o próprio cliente envia.
 // Sem JavaScript, ou em navegador sem <dialog>, o link continua indo direto para o WhatsApp.
 // Cidade (29/11/2026): a loja quer saber de onde vêm os pedidos. Ninguém é barrado: quem escolhe "Outra cidade"
-// escreve o nome dela e a mensagem sai com a cidade.
+// escreve o nome dela e a mensagem sai com a cidade. Junto aparece a frase de que o aviso é pensado para quem compra
+// no balcão, em Salto (pedido do Newton: avisa sem tirar a chance de usar o serviço).
 // A mensagem sempre começa com "Quero receber o aviso de troca do refil" (o robô da loja reconhece essa frase).
 (function () {
   var links = document.querySelectorAll('a[href*="aviso%20de%20troca"]');
@@ -28,6 +29,7 @@
     '<form method="dialog" novalidate>' +
       '<button type="button" class="aviso-passo-fechar" aria-label="Fechar">&times;</button>' +
       '<h2 id="aviso-passo-titulo">Aviso de troca do refil</h2>' +
+      '<p class="aviso-passo-gratis">Grátis, sem e-mail e sem cadastro. Um lembrete pelo WhatsApp quando o refil completar 6 meses.</p>' +
       '<p class="aviso-passo-apoio">Responda três perguntas. O WhatsApp abre com a mensagem pronta e você só toca em enviar.</p>' +
       '<label for="aviso-marca">Qual é a marca do seu purificador?</label>' +
       '<select id="aviso-marca"></select>' +
@@ -40,6 +42,7 @@
       '<div class="aviso-passo-outra" hidden>' +
         '<label for="aviso-cidade-outra">Qual cidade?</label>' +
         '<input id="aviso-cidade-outra" type="text" maxlength="40" autocomplete="address-level2" placeholder="Exemplo: Campinas">' +
+        '<p class="aviso-passo-regiao" role="status">O aviso é pensado para quem compra o refil no balcão da loja, em Salto. Você pode pedir mesmo assim.</p>' +
       '</div>' +
       '<button type="submit" class="btn aviso-passo-ir">Abrir o WhatsApp</button>' +
       '<p class="aviso-passo-nota">O site não guarda nenhum dado. Tudo vai na sua mensagem.</p>' +
