@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aviso de troca do refil · Casa dos Bebedouros</title>
+<meta name="description" content="Receba grátis, pelo WhatsApp, o aviso de troca do refil do seu purificador.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../img/logo-icone.svg">
+<link rel="icon" type="image/png" href="../img/logo-icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4F1E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16231A" media="(prefers-color-scheme: dark)">
+<script src="../tema.js"></script>
+<!--
+  Página do QR do adesivo de troca do refil (29/11/2026). O QR impresso aponta para /aviso/ e esta página
+  manda o cliente ao WhatsApp com a mensagem pronta. O QR não muda nunca: se o número ou o texto mudar,
+  muda-se só aqui, e os adesivos já colados continuam funcionando.
+  A mensagem tem de começar com "Quero receber o aviso de troca do refil" e conter "Estou com o adesivo da loja"
+  (o robô da loja reconhece as duas frases: ver WhatsApp IA\robo\adesivo.mjs).
+  Fica fora do menu e do sitemap, de propósito.
+-->
+<script>
+  var DESTINO = 'https://wa.me/5511975571555?text=' + encodeURIComponent('Quero receber o aviso de troca do refil. Estou com o adesivo da loja.');
+  // Abre o WhatsApp sozinho. Com ?ficar no endereço, a página não sai do lugar (para conferir o desenho).
+  if (!/[?&]ficar\b/.test(location.search)) location.replace(DESTINO);
+</script>
+<style>
+  body{background:var(--creme)}
+  .qr-pag{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 16px 40px;text-align:center}
+  .qr-pag .logo{height:54px;width:auto;margin-bottom:28px}
+  .qr-pag h1{max-width:16ch;margin:0 auto;font-size:clamp(30px,8vw,42px)}
+  .qr-pag .lead{margin:14px auto 0;max-width:32ch;font-size:18px}
+  .qr-pag .btn{margin-top:26px}
+  .qr-pag .nota{margin-top:22px;max-width:36ch;font-size:14px;color:#4a5e4d}
+  .tema-canto{position:absolute;top:16px;right:16px}
+  [data-tema="escuro"] body{background:var(--e-creme)}
+  [data-tema="escuro"] .qr-pag .nota{color:var(--e-suave)}
+</style>
+</head>
+<body>
+<button type="button" class="tema-botao tema-canto" aria-label="Mudar para o tema escuro" title="Mudar para o tema escuro">
+  <svg class="icone-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+  <svg class="icone-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+</button>
+<main class="qr-pag">
+  <a href="../"><img class="logo" src="../img/logo-horizontal.svg" alt="Casa dos Bebedouros"></a>
+  <h1>Aviso de troca do refil</h1>
+  <p class="lead">Estamos abrindo o WhatsApp da loja. Se não abrir sozinho, toque no botão.</p>
+  <a class="btn btn-zap" id="ir" href="https://wa.me/5511975571555?text=Quero%20receber%20o%20aviso%20de%20troca%20do%20refil.%20Estou%20com%20o%20adesivo%20da%20loja.">Abrir o WhatsApp</a>
+  <p class="nota">Grátis, sem e-mail e sem cadastro. A mensagem já vai pronta: é só tocar em enviar.</p>
+</main>
+<noscript><meta http-equiv="refresh" content="0;url=https://wa.me/5511975571555?text=Quero%20receber%20o%20aviso%20de%20troca%20do%20refil.%20Estou%20com%20o%20adesivo%20da%20loja."></noscript>
+</body>
+</html>
