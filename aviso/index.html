@@ -16,6 +16,7 @@
 <meta name="theme-color" content="#F4F1E8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16231A" media="(prefers-color-scheme: dark)">
 <script src="../tema.js"></script>
+<script src="../medicao.js"></script>
 <!--
   Página do QR do adesivo de troca do refil (29/11/2026). O QR impresso aponta para /aviso/ e esta página
   manda o cliente ao WhatsApp com a mensagem pronta. O QR não muda nunca: se o número ou o texto mudar,
@@ -27,7 +28,11 @@
 <script>
   var DESTINO = 'https://wa.me/5511975571555?text=' + encodeURIComponent('Quero receber o aviso de troca do refil. Estou com o adesivo da loja.');
   // Abre o WhatsApp sozinho. Com ?ficar no endereço, a página não sai do lugar (para conferir o desenho).
-  if (!/[?&]ficar\b/.test(location.search)) location.replace(DESTINO);
+  // Antes, conta a leitura do QR no Analytics (medicao.js, 08/12/2026); espera no máximo 1,2 s.
+  if (!/[?&]ficar\b/.test(location.search)) {
+    var irAoZap = function () { location.replace(DESTINO); };
+    if (window.medir) window.medir('qr_adesivo', {}, irAoZap); else irAoZap();
+  }
 </script>
 <style>
   body{background:var(--creme)}
