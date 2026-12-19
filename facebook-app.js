@@ -1,10 +1,10 @@
 // Links do Facebook no celular (19/12/2026): no Android, o aplicativo do Facebook pega o link
 // facebook.com/casadosbebedouros e abre o feed, não a Página (Newton e Bárbara testaram). A primeira tentativa
 // (fb://facewebmodal) abriu uma janela sem login com "Este conteúdo não está disponível". Agora o toque abre o
-// aplicativo direto no perfil da Página pelo número dela (fb://profile/311755268946838). Sem o aplicativo, o Android
+// aplicativo direto no perfil da Página pelo número dela (fb://profile/100066888557477). Sem o aplicativo, o Android
 // cai no endereço normal; no iPhone, se o aplicativo não abrir em 1,5 s, vai para o endereço normal. No computador nada muda.
 (function () {
-  var ID = '311755268946838';
+  var ID = '100066888557477'; // número do perfil da Página (formato novo); 311755268946838 é o número antigo e deixava a tela carregando
   var ua = navigator.userAgent || '';
   var android = /Android/i.test(ua);
   var iphone = /iPhone|iPad|iPod/i.test(ua);
