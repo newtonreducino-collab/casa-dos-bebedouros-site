@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Avalie a Casa dos Bebedouros</title>
-<meta name="description" content="Conte como foi seu atendimento na Casa dos Bebedouros, em Salto/SP, e peça o aviso de troca do refil pelo WhatsApp.">
+<meta name="description" content="Conte como foi seu atendimento na Casa dos Bebedouros, em Salto/SP, siga a loja no Instagram e no Facebook e peça o aviso de troca do refil pelo WhatsApp.">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="../img/logo-icone.svg">
 <link rel="icon" type="image/png" href="../img/logo-icone.png">
@@ -31,21 +31,66 @@
   .opcao.principal{background:var(--folha);border-color:var(--folha);color:#fff}
   .opcao.principal strong{color:#fff}
   .opcao.principal:hover{background:var(--verde);border-color:var(--verde)}
-  .estrelas{color:#F2B705;letter-spacing:2px;font-size:20px;font-family:var(--texto)}
+  /* Estrelas em onda (08/12/2026, Newton): acendem uma de cada vez e apagam, nunca as 5 juntas, para chamar a atenção sem sugerir nota */
+  .estrelas{display:inline-flex;gap:3px;font-size:20px;font-family:var(--texto)}
+  .estrelas i{font-style:normal;color:rgba(255,255,255,.35)}
+  @media(prefers-reduced-motion:no-preference){
+    .estrelas i{animation:estrela-onda 3s ease-in-out infinite}
+    .estrelas i:nth-child(2){animation-delay:.25s}
+    .estrelas i:nth-child(3){animation-delay:.5s}
+    .estrelas i:nth-child(4){animation-delay:.75s}
+    .estrelas i:nth-child(5){animation-delay:1s}
+  }
+  @keyframes estrela-onda{0%,30%,100%{color:rgba(255,255,255,.35);transform:scale(1)}12%{color:#F2B705;transform:scale(1.25)}}
   .ic{width:26px;height:26px;flex:none}
+  /* Ordem da página (19/12/2026, Newton): 1º Google, 2º aviso de troca em destaque, 3º redes e site */
+  /* Aviso de troca forte: azul-água da marca, selo GRÁTIS e botão claro */
+  .aviso-forte{position:relative;display:block;text-decoration:none;background:var(--agua);border-radius:18px;padding:22px 20px 18px;color:#fff;font-weight:600;text-align:left;box-shadow:0 10px 24px -14px rgba(20,60,80,.7)}
+  .aviso-forte:hover{filter:brightness(1.08)}
+  .aviso-forte .selo{position:absolute;top:-11px;right:16px;background:#F2B705;color:#1F3322;font-style:normal;font-weight:800;font-size:13px;letter-spacing:.06em;padding:4px 10px;border-radius:999px}
+  .aviso-forte strong{display:flex;align-items:center;gap:10px;font-family:var(--titulo);font-weight:400;font-size:24px;line-height:1.15;color:#fff}
+  .aviso-forte span{display:block;margin-top:6px;font-size:16px;line-height:1.45}
+  .aviso-forte .botao-aviso{display:block;margin-top:14px;background:#fff;color:var(--agua);text-align:center;font-weight:800;font-size:17px;padding:12px;border-radius:12px}
+  .aviso-forte small{display:block;margin-top:10px;font-size:13px;line-height:1.4;opacity:.85}
+  /* Redes sociais e site: título pequeno e três cartões lado a lado */
+  .redes-titulo{margin:12px 0 -4px;font-weight:800;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:#4a5e4d;text-align:left}
+  .redes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .rede{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;background:#fff;border:2px solid var(--folha-claro);border-radius:16px;padding:14px 6px 12px;color:var(--tinta);font-weight:600;text-align:center}
+  .rede:hover{border-color:var(--folha)}
+  .rede strong{font-family:var(--titulo);font-weight:400;font-size:18px;line-height:1.15;color:var(--folha)}
+  .rede small{font-size:13px;line-height:1.3}
+  .rede .ic{width:26px;height:26px}
+  /* Cores de cada rede (19/12/2026, Newton): mais destaque, iguais no tema claro e no escuro */
+  .rede.instagram,.rede.facebook{border:0;color:#fff}
+  .rede.instagram strong,.rede.facebook strong{color:#fff}
+  .rede.instagram{background:linear-gradient(45deg,#F58529 0%,#DD2A7B 45%,#8134AF 75%,#515BD4 100%)}
+  .rede.facebook{background:#1877F2}
+  .rede.instagram:hover,.rede.facebook:hover{filter:brightness(1.08)}
   .nota{margin-top:28px;max-width:40ch;font-size:14px;color:#4a5e4d}
   .voltar{margin-top:18px;font-size:15px}
   /* Botão sol/lua no canto (esta página não tem o topo com menu) */
   .tema-canto{position:absolute;top:16px;right:16px}
   /* Tema escuro desta página */
   [data-tema="escuro"] body{background:var(--e-creme)}
-  [data-tema="escuro"] .opcao{background:var(--e-sup2);border-color:var(--e-borda);color:var(--e-texto)}
-  [data-tema="escuro"] .opcao:hover{border-color:var(--e-titulo)}
-  [data-tema="escuro"] .opcao strong{color:var(--e-titulo)}
+  [data-tema="escuro"] .opcao,[data-tema="escuro"] .rede{background:var(--e-sup2);border-color:var(--e-borda);color:var(--e-texto)}
+  [data-tema="escuro"] .opcao:hover,[data-tema="escuro"] .rede:hover{border-color:var(--e-titulo)}
+  [data-tema="escuro"] .opcao strong,[data-tema="escuro"] .rede strong{color:var(--e-titulo)}
   [data-tema="escuro"] .opcao.principal{background:var(--e-botao);border-color:var(--e-botao);color:#fff}
   [data-tema="escuro"] .opcao.principal strong{color:#fff}
   [data-tema="escuro"] .opcao.principal:hover{background:var(--e-botao2);border-color:var(--e-botao2)}
-  [data-tema="escuro"] .nota{color:var(--e-suave)}
+  [data-tema="escuro"] .nota,[data-tema="escuro"] .redes-titulo{color:var(--e-suave)}
+  [data-tema="escuro"] .rede.instagram,[data-tema="escuro"] .rede.facebook,[data-tema="escuro"] .rede.instagram strong,[data-tema="escuro"] .rede.facebook strong{color:#fff}
+  [data-tema="escuro"] .rede.instagram{background:linear-gradient(45deg,#F58529 0%,#DD2A7B 45%,#8134AF 75%,#515BD4 100%)}
+  [data-tema="escuro"] .rede.facebook{background:#1877F2}
+  [data-tema="escuro"] .aviso-forte,[data-tema="escuro"] .aviso-forte strong,[data-tema="escuro"] .aviso-forte span,[data-tema="escuro"] .aviso-forte small{color:#fff}
+  [data-tema="escuro"] .aviso-forte .botao-aviso{background:#fff;color:var(--agua)}
+  /* Card do site (19/12/2026, Newton): verde no tema claro, branco no escuro */
+  .rede.site{background:var(--folha);border-color:var(--folha);color:#fff}
+  .rede.site strong{color:#fff}
+  .rede.site:hover{background:var(--verde);border-color:var(--verde)}
+  [data-tema="escuro"] .rede.site{background:#fff;border-color:#fff;color:var(--folha)}
+  [data-tema="escuro"] .rede.site strong{color:var(--folha)}
+  [data-tema="escuro"] .rede.site:hover{background:#EAF3E6;border-color:#EAF3E6}
 </style>
 </head>
 <body>
@@ -60,20 +105,46 @@
   <p class="lead">Sua opinião ajuda outras pessoas de Salto a encontrar a loja.</p>
 
   <div class="opcoes">
-    <a class="opcao principal" href="https://search.google.com/local/writereview?placeid=ChIJh8YiWuxRzpQRbyVriUJE6b8">
-      <strong>Avaliar no Google <span class="estrelas" aria-hidden="true">★★★★★</span></strong>
+    <a class="opcao principal" data-medir="avaliar_google" href="https://search.google.com/local/writereview?placeid=ChIJh8YiWuxRzpQRbyVriUJE6b8">
+      <strong>Avaliar no Google <span class="estrelas" aria-hidden="true"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></span></strong>
       <span>Conte como foi o seu atendimento. Leva menos de um minuto.</span>
     </a>
 
-    <a class="opcao" href="https://wa.me/5511975571555?text=Quero%20receber%20o%20aviso%20de%20troca%20do%20refil">
+    <a class="aviso-forte" data-medir="aviso" href="https://wa.me/5511975571555?text=Quero%20receber%20o%20aviso%20de%20troca%20do%20refil">
+      <em class="selo">GRÁTIS</em>
       <strong><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7s-6 6.6-6 11a6 6 0 0 0 12 0c0-4.4-6-11-6-11z"/></svg>Aviso de troca do refil</strong>
-      <span>Grátis e sem cadastro: receba no WhatsApp um lembrete quando o seu refil completar 6 meses.</span>
+      <span>A gente avisa no WhatsApp quando o seu refil completar 6 meses. Sem cadastro, sem e-mail.</span>
+      <b class="botao-aviso">Quero o aviso no WhatsApp</b>
+      <small>Enviado pelo WhatsApp da loja, (11) 97557-1555. Para parar, é só tocar em "Não quero mais avisos".</small>
     </a>
-  </div>
 
-  <p class="nota">O aviso é enviado pelo WhatsApp da loja, (11) 97557-1555. Para parar de receber, é só tocar em "Não quero mais avisos".</p>
-  <p class="voltar"><a href="../">Conheça a Casa dos Bebedouros</a></p>
+    <p class="redes-titulo">Acompanhe a loja</p>
+    <div class="redes">
+      <a class="rede instagram" data-medir="instagram" href="https://www.instagram.com/casadosbebedourossalto/" target="_blank" rel="noopener">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>
+        <strong>Instagram</strong>
+        <small>Dicas e novidades</small>
+      </a>
+      <a class="rede facebook" data-medir="facebook" href="https://www.facebook.com/casadosbebedouros" target="_blank" rel="noopener">
+        <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3z"/></svg>
+        <strong>Facebook</strong>
+        <small>Curta a página</small>
+      </a>
+      <a class="rede site" data-medir="site" href="../">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
+        <strong>Site</strong>
+        <small>Conheça a loja</small>
+      </a>
+    </div>
+  </div>
 </main>
+<script>
+  // Conta no Analytics os cliques em Google, aviso, Instagram, Facebook e site (só o total, sem saber quem clicou).
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-medir]');
+    if (a && window.medir) window.medir('clique_avaliar_pagina', { destino: a.getAttribute('data-medir') });
+  }, true);
+</script>
 <script src="../aviso.js"></script>
 </body>
 </html>
